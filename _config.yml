@@ -1,0 +1,20 @@
+title: Recipes
+url: "https://lukas-pkl.github.io"
+baseurl: "/recipies"
+
+collections:
+  recipes:
+    output: true
+    permalink: /:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: recipes
+    values:
+      layout: recipe
+
+exclude:
+  - README.md
+  - LICENSE
+  - dist
