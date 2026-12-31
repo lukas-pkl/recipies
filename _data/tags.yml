@@ -14,3 +14,6 @@
 - key: region
   label: Region
   values: [Lithuania, Italy, France, Spain, Greece, US, Mexico, India, China, Japan, Thailand, Middle East]
+# No fixed values: every origin used in a recipe becomes a filter.
+- key: origin
+  label: Origin

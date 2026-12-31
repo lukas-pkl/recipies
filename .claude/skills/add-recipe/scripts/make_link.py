@@ -8,9 +8,9 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 
 USER, REPO, BRANCH = "lukas-pkl", "recipies", "main"
-REQUIRED = ("title", "source_name", "lang", "dish", "main", "meal")
+REQUIRED = ("title", "source_name", "origin", "lang", "dish", "main", "meal")
 OPTIONAL = ("source_url", "servings", "prep", "cook", "total_minutes", "region")
-QUOTED = ("title", "source_name", "source_url", "prep", "cook")
+QUOTED = ("title", "source_name", "origin", "source_url", "prep", "cook")
 HEADINGS = {
     "en": ["Ingredients", "Instructions", "Substitutions", "Notes"],
     "lt": ["Ingredientai", "Gaminimas", "Pakaitalai", "Pastabos"],

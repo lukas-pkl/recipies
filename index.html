@@ -15,7 +15,9 @@ script: index.js
         <summary class="btn btn--outline btn--small">Filters <span id="active"></span></summary>
         {% for group in site.data.tags %}
         {%- capture used %}|{% for r in recipes %}{{ r[group.key] | join: '|' }}|{% endfor %}{% endcapture -%}
-        {%- capture chips %}{% for value in group.values %}{% capture needle %}|{{ value }}|{% endcapture %}{% if used contains needle %}<button class="chip" type="button" aria-pressed="false" data-group="{{ group.key }}" data-value="{{ value | escape }}">{{ value | escape }}</button>{% endif %}{% endfor %}{% endcapture -%}
+        {%- assign values = group.values -%}
+        {%- unless values %}{% assign values = used | split: '|' | uniq | sort_natural %}{% endunless -%}
+        {%- capture chips %}{% for value in values %}{% if value == '' %}{% continue %}{% endif %}{% capture needle %}|{{ value }}|{% endcapture %}{% if used contains needle %}<button class="chip" type="button" aria-pressed="false" data-group="{{ group.key }}" data-value="{{ value | escape }}">{{ value | escape }}</button>{% endif %}{% endfor %}{% endcapture -%}
         {% if chips != '' %}<fieldset><legend>{{ group.label }}</legend><div class="chips">{{ chips }}</div></fieldset>{% endif %}
         {% endfor %}
         <fieldset><legend>Total time</legend><div class="chips">

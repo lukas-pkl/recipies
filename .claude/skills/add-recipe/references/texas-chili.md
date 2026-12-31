@@ -6,6 +6,7 @@ servings: 6
 prep: "20 min"
 cook: "about 4 h"
 total_minutes: 260
+origin: "Spend With Pennies"
 lang: en
 dish: Stew
 main: [Beef]
