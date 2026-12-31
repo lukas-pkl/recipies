@@ -1,0 +1,8 @@
+_site/
+.jekyll-cache/
+.sass-cache/
+dist/
+__pycache__/
+
+# Sample recipes for previewing the design; never published
+_recipes/sample-*

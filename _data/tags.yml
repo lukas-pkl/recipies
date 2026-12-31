@@ -1,0 +1,16 @@
+# Filter groups on the home page, in order. `key` is the field name in a recipe file.
+# Keep in step with the add-recipe skill (SKILL.md and make_link.py).
+# Only values used by at least one recipe are shown, so it is fine to list extra ones.
+# Time is not here: it comes from total_minutes.
+- key: meal
+  label: Meal
+  values: [Breakfast, Lunch, Dinner, Snack]
+- key: main
+  label: Main
+  values: [Beef, Pork, Poultry, Lamb, Fish, Seafood, Vegetarian, Vegan]
+- key: dish
+  label: Type
+  values: [Pasta, Soup, Stew, Salad, Curry, Roast, Baked, Sandwich, Rice & grains, Dumplings & buns, Dessert]
+- key: region
+  label: Region
+  values: [Lithuania, Italy, France, Spain, Greece, US, Mexico, India, China, Japan, Thailand, Middle East]

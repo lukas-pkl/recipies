@@ -1,0 +1,31 @@
+---
+layout: default
+script: recipe.js
+---
+{%- assign t = site.data.strings[page.lang] | default: site.data.strings.en -%}
+{%- assign home = '/' | relative_url -%}
+<main id="main" class="wrap-narrow recipe">
+  <nav><a class="back" href="{{ home }}">← {{ t.back }}</a></nav>
+  <h1>{{ page.title | escape }}</h1>
+  <ul class="tags" role="list">
+    {% for group in site.data.tags %}{% assign values = page[group.key] | join: '|' | split: '|' %}{% for value in values %}
+    <li><a class="tag" lang="en" href="{{ home }}?{{ group.key }}={{ value | url_encode }}">{{ value | escape }}</a></li>
+    {% endfor %}{% endfor %}
+  </ul>
+  {% if page.servings or page.prep or page.cook or page.total_minutes %}
+  <dl class="facts">
+    {% if page.servings %}<div><dt>{{ t.servings }}</dt><dd>{{ page.servings | escape }}</dd></div>{% endif %}
+    {% if page.prep %}<div><dt>{{ t.prep }}</dt><dd>{{ page.prep | escape }}</dd></div>{% endif %}
+    {% if page.cook %}<div><dt>{{ t.cook }}</dt><dd>{{ page.cook | escape }}</dd></div>{% endif %}
+    {% if page.total_minutes %}<div><dt>{{ t.total }}</dt><dd>{% include duration.html minutes=page.total_minutes %}</dd></div>{% endif %}
+  </dl>
+  {% endif %}
+  <div class="tools" id="tools" hidden>
+    <label class="check" id="screen" hidden><input type="checkbox" role="switch"> {{ t.screen }}</label>
+    <button class="btn btn--outline btn--small" id="clear" type="button" disabled>{{ t.clear }}</button>
+  </div>
+  <div class="recipe-body" id="recipe-body">
+{{ content }}
+  </div>
+  <p class="source">{{ t.source }}: {% if page.source_url %}<a href="{{ page.source_url | escape }}">{{ page.source_name | escape }}</a>{% else %}{{ page.source_name | escape }}{% endif %}</p>
+</main>

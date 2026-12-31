@@ -1,0 +1,45 @@
+---
+layout: default
+script: index.js
+---
+{%- assign recipes = site.recipes | sort_natural: "title" -%}
+<main id="main" class="wrap home">
+  <h1>What are we <em>cooking?</em></h1>
+  {% if recipes.size == 0 %}
+  <p class="lede">No recipes yet.</p>
+  {% else %}
+  <div class="browse">
+    <div class="controls">
+      <input class="input" id="search" type="search" placeholder="Search recipes" aria-label="Search by title or tag" autocomplete="off">
+      <details class="filters" id="filters">
+        <summary class="btn btn--outline btn--small">Filters <span id="active"></span></summary>
+        {% for group in site.data.tags %}
+        {%- capture used %}|{% for r in recipes %}{{ r[group.key] | join: '|' }}|{% endfor %}{% endcapture -%}
+        {%- capture chips %}{% for value in group.values %}{% capture needle %}|{{ value }}|{% endcapture %}{% if used contains needle %}<button class="chip" type="button" aria-pressed="false" data-group="{{ group.key }}" data-value="{{ value | escape }}">{{ value | escape }}</button>{% endif %}{% endfor %}{% endcapture -%}
+        {% if chips != '' %}<fieldset><legend>{{ group.label }}</legend><div class="chips">{{ chips }}</div></fieldset>{% endif %}
+        {% endfor %}
+        <fieldset><legend>Total time</legend><div class="chips">
+          <button class="chip" type="button" aria-pressed="false" data-group="time" data-value="30">Up to 30 min</button>
+          <button class="chip" type="button" aria-pressed="false" data-group="time" data-value="60">Up to 60 min</button>
+          <button class="chip" type="button" aria-pressed="false" data-group="time" data-value="120">Up to 2 h</button>
+          <button class="chip" type="button" aria-pressed="false" data-group="time" data-value="more">Over 2 h</button>
+        </div></fieldset>
+      </details>
+    </div>
+    <div class="results">
+      <div class="label"><span id="count" role="status">{{ recipes.size }} recipes</span> <button class="clear" id="clear" type="button" hidden>Clear all</button></div>
+      <ul class="recipes" id="recipes" role="list">
+        {% for r in recipes %}
+        <li data-title="{{ r.title | escape }}" data-minutes="{{ r.total_minutes }}"{% for group in site.data.tags %} data-{{ group.key }}="{{ r[group.key] | join: '|' | escape }}"{% endfor %}>
+          <a href="{{ r.url | relative_url }}">
+            <span class="recipes__title" lang="{{ r.lang | default: 'en' }}">{{ r.title | escape }}</span>
+            {% if r.total_minutes %}<span class="recipes__time">{% include duration.html minutes=r.total_minutes %}</span>{% endif %}
+            <span class="recipes__tags">{% for group in site.data.tags %}{% assign values = r[group.key] | join: '|' | split: '|' %}{% for value in values %}<span class="tag">{{ value | escape }}</span> {% endfor %}{% endfor %}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  {% endif %}
+</main>
