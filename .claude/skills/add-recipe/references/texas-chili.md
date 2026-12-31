@@ -4,7 +4,7 @@ source_name: "Spend With Pennies"
 source_url: "https://www.spendwithpennies.com/texas-chili/"
 servings: 6
 prep: "20 min"
-cook: "about 4 h"
+cook: "4 h"
 total_minutes: 260
 origin: "Spend With Pennies"
 lang: en
@@ -44,22 +44,22 @@ meal: [Dinner]
 ## Instructions
 
 1. Salt and pepper the beef.
-2. Heat 2 tbsp of the oil over medium-high. Brown the beef in two batches, then set it aside.
-3. Pour in the rest of the oil. Soften the jalapeños and onion for about 10 minutes without browning.
+2. Brown the beef in two batches over medium-high, using 2 tbsp of the oil for each. Set it aside.
+3. Heat the last 2 tbsp of oil for 30 seconds. Soften the jalapeños and onion for about 10 minutes without browning.
 4. Stir in the garlic and spice mix for 30 seconds, until fragrant.
 5. Return the beef and add everything else.
 6. Bring to a boil, then turn the heat to low.
 7. Simmer uncovered for 3 to 3½ hours, stirring now and then. Loosen with stock if it gets too thick.
-8. Take out the bay leaves and serve.
+8. Take out the bay leaves. Serve plain, or with sour cream, grated cheese or spring onions.
 
 ## Substitutions
 
-- Chipotle pepper in adobo: 1 tsp smoked paprika plus a pinch of cayenne. Less smoky heat.
+- Beef chuck: stewing beef, though it cooks less evenly (source).
+- Chipotle pepper in adobo: ½ tsp chipotle chili powder, or smoked paprika plus extra jalapeño (source).
 - Chipotle chili powder: 1½ tsp smoked paprika plus ½ tsp cayenne.
-- Jalapeños: any mild fresh green chilli.
-- Beef chuck: beef shin or boneless short rib. Shin may need longer to turn tender.
+- Jalapeños: another fresh green chilli. Heat varies, so start with less.
 
 ## Notes
 
-- The source doesn't make clear whether the 2 tbsp of oil in step 2 is per batch or in total.
+- The source doesn't say outright that each batch of beef gets 2 tbsp of oil, but that is what adds up to the 6 tbsp listed.
 - Keeps 4 to 5 days in the fridge or up to 4 months frozen.
